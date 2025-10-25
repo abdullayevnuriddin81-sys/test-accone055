@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccOne - Калькулятор налогов для бизнеса Узбекистана</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>AccOne</h1>
+                <p class="tagline">Ваш партнер в налоговом учете</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="calculator-card">
+                <h2>Калькулятор налогов для среднего бизнеса</h2>
+                <p class="description">Рассчитайте основные налоги для вашего бизнеса в Узбекистане</p>
+
+                <!-- Tax System Selection -->
+                <div class="form-section">
+                    <label class="form-label">
+                        <input type="checkbox" id="isSimplifiedTax" onchange="toggleTaxSystem()">
+                        Упрощенная система налогообложения (оборот менее 1 млрд сум)
+                    </label>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="form-section">
+                    <label for="revenue">Годовой доход (сум)</label>
+                    <input type="number" id="revenue" placeholder="0" min="0" step="1000">
+                </div>
+
+                <div class="form-section">
+                    <label for="expenses">Расходы (сум)</label>
+                    <input type="number" id="expenses" placeholder="0" min="0" step="1000">
+                </div>
+
+                <div class="form-section">
+                    <label for="employees">Количество сотрудников</label>
+                    <input type="number" id="employees" placeholder="0" min="0" step="1">
+                </div>
+
+                <div class="form-section">
+                    <label for="avgSalary">Средняя заработная плата (сум/месяц)</label>
+                    <input type="number" id="avgSalary" placeholder="0" min="0" step="1000">
+                </div>
+
+                <div class="form-section">
+                    <label for="propertyValue">Стоимость имущества (сум)</label>
+                    <input type="number" id="propertyValue" placeholder="0" min="0" step="1000">
+                </div>
+
+                <!-- Calculate Button -->
+                <button class="calculate-btn" onclick="calculateTaxes()">Рассчитать налоги</button>
+
+                <!-- Results Section -->
+                <div id="results" class="results-section" style="display: none;">
+                    <h3>Результаты расчета</h3>
+
+                    <div class="result-item">
+                        <span class="result-label">Налог на прибыль:</span>
+                        <span class="result-value" id="incomeTax">0 сум</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">НДС (12%):</span>
+                        <span class="result-value" id="vat">0 сум</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Социальный налог (12%):</span>
+                        <span class="result-value" id="socialTax">0 сум</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Налог на имущество (2%):</span>
+                        <span class="result-value" id="propertyTax">0 сум</span>
+                    </div>
+
+                    <div class="result-item total">
+                        <span class="result-label">Общая сумма налогов:</span>
+                        <span class="result-value" id="totalTax">0 сум</span>
+                    </div>
+
+                    <div class="result-item net-profit">
+                        <span class="result-label">Чистая прибыль:</span>
+                        <span class="result-value" id="netProfit">0 сум</span>
+                    </div>
+                </div>
+
+                <!-- Tax Information -->
+                <div class="tax-info">
+                    <h3>Информация о налоговых ставках 2025</h3>
+                    <ul>
+                        <li><strong>Налог на прибыль:</strong> 15% (общий режим) или 7% (упрощенная система для МСБ)</li>
+                        <li><strong>НДС:</strong> 12% (сохраняется до 2028 года)</li>
+                        <li><strong>Социальный налог:</strong> 12% от фонда оплаты труда</li>
+                        <li><strong>Налог на имущество:</strong> ~2% от стоимости имущества</li>
+                    </ul>
+                    <p class="disclaimer">* Расчеты являются приблизительными. Для точного расчета налогов проконсультируйтесь с налоговым специалистом.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 AccOne. Все права защищены.</p>
+            <p>Профессиональные услуги налогового учета и консультирования</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
